@@ -26,7 +26,8 @@
     function finish() {
       if (finished) return;
       finished = true;
-      var wait = Math.max(0, (reduce ? 0 : 1300) - (performance.now() - start));
+      var minShow = doc.body.hasAttribute('data-page') ? 650 : 1300; // inner pages: a shorter brand moment
+      var wait = Math.max(0, (reduce ? 0 : minShow) - (performance.now() - start));
       setTimeout(function () {
         if (loader) {
           loader.classList.add('done');
@@ -38,7 +39,7 @@
       }, wait);
     }
     // Never hold the page hostage: show it once the first hero image is in, or after 2.4s.
-    var first = $('.hs.is-active img');
+    var first = $('.hs.is-active img') || $('.ph-media img');
     if (first && !first.complete) {
       first.addEventListener('load', finish);
       first.addEventListener('error', finish);
@@ -334,6 +335,7 @@
         var targets = proxyOf.get(en.target);
         if (targets) {
           targets.forEach(function (m, k) { m.style.transitionDelay = (k * 0.18) + 's'; m.classList.add('in'); });
+          if (en.target.matches('.rv, .display')) en.target.classList.add('in'); // host is revealable too
           proxyOf.delete(en.target); io.unobserve(en.target);
           return;
         }
