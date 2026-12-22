@@ -142,7 +142,7 @@
     $$('.menu-nav a', menu).forEach(function (a) {
       a.addEventListener('mouseenter', function () { showImg(Number(a.dataset.i)); });
       a.addEventListener('focus', function () { showImg(Number(a.dataset.i)); });
-      a.addEventListener('click', function () { set(false); });
+      a.addEventListener('click', function () { if (!a.classList.contains('menu-toggle')) set(false); });
     });
     doc.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && doc.body.classList.contains('menu-open')) { set(false); toggle.focus(); }

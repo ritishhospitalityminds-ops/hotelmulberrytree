@@ -19,10 +19,10 @@
   <link rel="preload" as="image" href="https://images.unsplash.com/photo-1587271407850-8d438ca9fdf2?auto=format&fit=crop&w=1800&q=70">
 
   <script>document.documentElement.className = 'js';</script>
-  <link rel="stylesheet" href="assets/css/home.css?v=2026-12-21d">
-  <link rel="stylesheet" href="assets/css/pages.css?v=2026-12-21d">
-  <script src="assets/js/home.js?v=2026-12-21d" defer></script>
-  <script src="assets/js/pages.js?v=2026-12-21d" defer></script>
+  <link rel="stylesheet" href="assets/css/home.css?v=2026-12-21g">
+  <link rel="stylesheet" href="assets/css/pages.css?v=2026-12-21g">
+  <script src="assets/js/home.js?v=2026-12-21g" defer></script>
+  <script src="assets/js/pages.js?v=2026-12-21g" defer></script>
 </head>
 <body data-page="events" data-subnav>
 
@@ -90,20 +90,22 @@
           <li><a href="about.html">About</a></li>
           <li><a href="restaurant.html">Restaurant</a></li>
           <li class="has-sub">
-            <a href="rooms.html" aria-haspopup="true">Rooms <svg class="caret" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></a>
+            <a href="rooms.html" class="nav-toggle" role="button" aria-haspopup="true" aria-expanded="false">Rooms <svg class="caret" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></a>
             <div class="nav-sub">
-              <a href="rooms.html#suite"><b>Suites</b><span>Lounge &amp; premium bath</span></a>
-              <a href="rooms.html#deluxe"><b>Deluxe</b><span>Our most loved room</span></a>
-              <a href="rooms.html#standard"><b>Standard</b><span>Comfort, beautifully simple</span></a>
+              <a href="suite.html"><b>Suites</b><span>Lounge &amp; premium bath</span></a>
+              <a href="deluxe.html"><b>Deluxe</b><span>Our most loved room</span></a>
+              <a href="standard.html"><b>Standard</b><span>Comfort, beautifully simple</span></a>
+              <a href="rooms.html" class="nav-sub-all">All rooms &amp; suites</a>
             </div>
           </li>
           <li class="has-sub">
-            <a href="events.html" aria-haspopup="true">Events <svg class="caret" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></a>
+            <a href="events.html" class="nav-toggle" role="button" aria-haspopup="true" aria-expanded="false">Events <svg class="caret" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></a>
             <div class="nav-sub">
-              <a href="events.html#weddings"><b>Weddings</b><span>Mandap, muhurtham &amp; receptions</span></a>
-              <a href="events.html#corporate"><b>Corporate meetings</b><span>Boardrooms &amp; conferences</span></a>
-              <a href="events.html#birthdays"><b>Birthdays</b><span>Milestones &amp; anniversaries</span></a>
-              <a href="events.html#launch"><b>Launch parties</b><span>Products, brands &amp; more</span></a>
+              <a href="weddings.html"><b>Weddings</b><span>Mandap, muhurtham &amp; receptions</span></a>
+              <a href="corporate.html"><b>Corporate meetings</b><span>Boardrooms &amp; conferences</span></a>
+              <a href="birthdays.html"><b>Birthdays</b><span>Milestones &amp; anniversaries</span></a>
+              <a href="launch-parties.html"><b>Launch parties</b><span>Products, brands &amp; more</span></a>
+              <a href="events.html" class="nav-sub-all">All events</a>
             </div>
           </li>
           <li><a href="contact.html">Contact</a></li>
@@ -136,10 +138,10 @@
         <li><a href="index.html" data-i="0"><span class="menu-num">01</span><span class="menu-label">Home</span></a></li>
         <li><a href="about.html" data-i="1"><span class="menu-num">02</span><span class="menu-label">About</span></a></li>
         <li><a href="restaurant.html" data-i="2"><span class="menu-num">03</span><span class="menu-label">Restaurant</span></a></li>
-        <li><a href="rooms.html" data-i="3"><span class="menu-num">04</span><span class="menu-label">Rooms</span></a>
-          <p class="menu-subs"><a href="rooms.html#suite">Suites</a><a href="rooms.html#deluxe">Deluxe</a><a href="rooms.html#standard">Standard</a></p></li>
-        <li><a href="events.html" data-i="4"><span class="menu-num">05</span><span class="menu-label">Events</span></a>
-          <p class="menu-subs"><a href="events.html#weddings">Weddings</a><a href="events.html#corporate">Corporate</a><a href="events.html#birthdays">Birthdays</a><a href="events.html#launch">Launch parties</a></p></li>
+        <li><a href="rooms.html" data-i="3" class="menu-toggle" role="button" aria-expanded="false"><span class="menu-num">04</span><span class="menu-label">Rooms</span></a>
+          <p class="menu-subs"><a href="suite.html">Suites</a><a href="deluxe.html">Deluxe</a><a href="standard.html">Standard</a><a href="rooms.html">All rooms</a></p></li>
+        <li><a href="events.html" data-i="4" class="menu-toggle" role="button" aria-expanded="false"><span class="menu-num">05</span><span class="menu-label">Events</span></a>
+          <p class="menu-subs"><a href="weddings.html">Weddings</a><a href="corporate.html">Corporate</a><a href="birthdays.html">Birthdays</a><a href="launch-parties.html">Launch parties</a><a href="events.html">All events</a></p></li>
         <li><a href="contact.html" data-i="5"><span class="menu-num">06</span><span class="menu-label">Contact</span></a></li>
       </ol>
       <div class="menu-book">
@@ -261,7 +263,7 @@
           <p class="body rv">Our events team orchestrates décor, menus and every guest detail in between — with rooms upstairs so your family stays close.</p>
           <ul class="chips rv"><li>Engagements</li><li>Mehendi &amp; sangeet</li><li>Muhurtham</li><li>Receptions</li><li>Guest rooms</li></ul>
           <div class="cta-row rv">
-            <a href="https://wa.me/918977036500?text=Hi%2C%20I%27d%20like%20to%20plan%20a%20wedding%20at%20Hotel%20Mulberry%20Tree." class="btn btn--gold" data-magnetic><span class="btn-text"><span data-text="Plan Your Wedding">Plan Your Wedding</span></span></a>
+            <a href="weddings.html" class="btn btn--gold" data-magnetic><span class="btn-text"><span data-text="Explore Weddings">Explore Weddings</span></span></a>
             <a href="#enquire" class="tlink">Send an enquiry</a>
           </div>
         </div>
@@ -277,7 +279,7 @@
             <span class="ln"><span><em>beautifully hosted</em></span></span>
           </h2>
         </div>
-        <p class="head-note rv">Board meetings, conferences, training days and offsites — with the room, the menu and the stay arranged by one team.</p>
+        <p class="head-note rv">Board meetings, conferences, training days and offsites — with the room, the menu and the stay arranged by one team. <a href="corporate.html" class="tlink">Explore corporate</a></p>
       </div>
       <div class="wrap corp-grid">
         <figure class="corp-tile corp-photo rv">
@@ -335,7 +337,7 @@
           <p class="body rv">Choose a private dining space or a banquet hall, and we will take care of the theme, the cake table, the menu and the music.</p>
           <ul class="chips rv"><li>Kids&rsquo; parties</li><li>Milestone birthdays</li><li>Anniversaries</li><li>Surprise set-ups</li></ul>
           <div class="cta-row rv">
-            <a href="https://wa.me/918977036500?text=Hi%2C%20I%27d%20like%20to%20plan%20a%20birthday%20party%20at%20Hotel%20Mulberry%20Tree." class="btn btn--gold" data-magnetic><span class="btn-text"><span data-text="Plan a Birthday">Plan a Birthday</span></span></a>
+            <a href="birthdays.html" class="btn btn--gold" data-magnetic><span class="btn-text"><span data-text="Explore Birthdays">Explore Birthdays</span></span></a>
             <a href="#enquire" class="tlink">Send an enquiry</a>
           </div>
         </div>
@@ -358,7 +360,7 @@
           <p class="body rv">A flexible hall, stage and lighting, sound and screens, plus food and drinks served on time — so the spotlight stays on what you are launching.</p>
           <ul class="chips rv"><li>Product launches</li><li>Brand evenings</li><li>Press meets</li><li>Store openings</li></ul>
           <div class="cta-row rv">
-            <a href="https://wa.me/918977036500?text=Hi%2C%20I%27d%20like%20to%20plan%20a%20launch%20event%20at%20Hotel%20Mulberry%20Tree." class="btn btn--gold" data-magnetic><span class="btn-text"><span data-text="Plan a Launch">Plan a Launch</span></span></a>
+            <a href="launch-parties.html" class="btn btn--gold" data-magnetic><span class="btn-text"><span data-text="Explore Launch Parties">Explore Launch Parties</span></span></a>
             <a href="#enquire" class="tlink">Send an enquiry</a>
           </div>
         </div>
@@ -416,7 +418,7 @@
 
   </main>
 
-  <!-- ================= 8. FOOTER ================= -->
+  <!-- ================= 6. FOOTER ================= -->
   <footer class="ftr" id="contact">
     <div class="wrap ftr-cta">
       <h2 class="display display--light">
@@ -445,8 +447,8 @@
           <li><a href="about.html">The Hotel</a></li>
           <li><a href="rooms.html">Rooms &amp; Suites</a></li>
           <li><a href="restaurant.html">The Restaurant</a></li>
-          <li><a href="events.html#weddings">Weddings &amp; Banquets</a></li>
-          <li><a href="events.html#corporate">Corporate</a></li>
+          <li><a href="weddings.html">Weddings &amp; Banquets</a></li>
+          <li><a href="corporate.html">Corporate</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </div>

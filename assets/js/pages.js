@@ -27,7 +27,49 @@
   function initActive() {
     $$('.nav > ul > li > a, .menu-nav ol > li > a').forEach(function (a) {
       var u = new URL(a.getAttribute('href'), location.href);
+      var f = fileOf(u);
+      if (!u.hash && (f === here || f === body.dataset.parent)) a.setAttribute('aria-current', 'page');
+    });
+    // Sub-menu links to this exact page
+    $$('.nav-sub a, .menu-subs a').forEach(function (a) {
+      var u = new URL(a.getAttribute('href'), location.href);
       if (!u.hash && fileOf(u) === here) a.setAttribute('aria-current', 'page');
+    });
+  }
+
+  /* ---------- Rooms / Events: a click opens the dropdown instead of leaving the page ---------- */
+  function initDropdowns() {
+    var items = $$('.nav .has-sub').filter(function (li) { return $('.nav-toggle', li); });
+    function setOpen(li, open) {
+      li.classList.toggle('is-open', open);
+      $('.nav-toggle', li).setAttribute('aria-expanded', String(open));
+    }
+    items.forEach(function (li) {
+      $('.nav-toggle', li).addEventListener('click', function (e) {
+        e.preventDefault();
+        var open = !li.classList.contains('is-open');
+        items.forEach(function (x) { if (x !== li) setOpen(x, false); });
+        setOpen(li, open);
+      });
+      li.addEventListener('mouseleave', function () { setOpen(li, false); });
+    });
+    doc.addEventListener('click', function (e) {
+      if (!e.target.closest('.nav .has-sub')) items.forEach(function (x) { setOpen(x, false); });
+    });
+    doc.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') items.forEach(function (x) { setOpen(x, false); });
+    });
+
+    // Full-screen menu: the label expands its sub-links
+    var toggles = $$('.menu-nav .menu-toggle');
+    toggles.forEach(function (t) {
+      t.addEventListener('click', function (e) {
+        e.preventDefault();
+        var li = t.parentElement, open = !li.classList.contains('is-open');
+        toggles.forEach(function (x) { x.parentElement.classList.remove('is-open'); x.setAttribute('aria-expanded', 'false'); });
+        li.classList.toggle('is-open', open);
+        t.setAttribute('aria-expanded', String(open));
+      });
     });
   }
 
@@ -163,11 +205,13 @@
 
   /* ---------- Open the table tab first where the page asks for it ---------- */
   function initBookingDefault() {
+    var room = $('#roomType');
+    if (room && body.dataset.room) room.value = body.dataset.room; // single-room pages pick their room
     if (body.dataset.book !== 'table') return;
     var t = $('.reserve-tabs [data-tab="table"]');
     if (t) t.click();
   }
 
-  [initActive, initTransitions, initSubnav, initGalleries, initPillars, initProgress, initForms, initBookingDefault].forEach(safe);
+  [initActive, initDropdowns, initTransitions, initSubnav, initGalleries, initPillars, initProgress, initForms, initBookingDefault].forEach(safe);
   requestTick();
 })();

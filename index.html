@@ -23,10 +23,10 @@
         imagesizes="100vw">
 
   <script>document.documentElement.className = 'js';</script>
-  <link rel="stylesheet" href="assets/css/home.css?v=2026-12-21d">
-  <link rel="stylesheet" href="assets/css/pages.css?v=2026-12-21d">
-  <script src="assets/js/home.js?v=2026-12-21d" defer></script>
-  <script src="assets/js/pages.js?v=2026-12-21d" defer></script>
+  <link rel="stylesheet" href="assets/css/home.css?v=2026-12-21g">
+  <link rel="stylesheet" href="assets/css/pages.css?v=2026-12-21g">
+  <script src="assets/js/home.js?v=2026-12-21g" defer></script>
+  <script src="assets/js/pages.js?v=2026-12-21g" defer></script>
 </head>
 <body>
 
@@ -94,20 +94,22 @@
           <li><a href="about.html">About</a></li>
           <li><a href="restaurant.html">Restaurant</a></li>
           <li class="has-sub">
-            <a href="rooms.html" aria-haspopup="true">Rooms <svg class="caret" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></a>
+            <a href="rooms.html" class="nav-toggle" role="button" aria-haspopup="true" aria-expanded="false">Rooms <svg class="caret" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></a>
             <div class="nav-sub">
-              <a href="rooms.html#suite"><b>Suites</b><span>Lounge &amp; premium bath</span></a>
-              <a href="rooms.html#deluxe"><b>Deluxe</b><span>Our most loved room</span></a>
-              <a href="rooms.html#standard"><b>Standard</b><span>Comfort, beautifully simple</span></a>
+              <a href="suite.html"><b>Suites</b><span>Lounge &amp; premium bath</span></a>
+              <a href="deluxe.html"><b>Deluxe</b><span>Our most loved room</span></a>
+              <a href="standard.html"><b>Standard</b><span>Comfort, beautifully simple</span></a>
+              <a href="rooms.html" class="nav-sub-all">All rooms &amp; suites</a>
             </div>
           </li>
           <li class="has-sub">
-            <a href="events.html" aria-haspopup="true">Events <svg class="caret" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></a>
+            <a href="events.html" class="nav-toggle" role="button" aria-haspopup="true" aria-expanded="false">Events <svg class="caret" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></a>
             <div class="nav-sub">
-              <a href="events.html#weddings"><b>Weddings</b><span>Mandap, muhurtham &amp; receptions</span></a>
-              <a href="events.html#corporate"><b>Corporate meetings</b><span>Boardrooms &amp; conferences</span></a>
-              <a href="events.html#birthdays"><b>Birthdays</b><span>Milestones &amp; anniversaries</span></a>
-              <a href="events.html#launch"><b>Launch parties</b><span>Products, brands &amp; more</span></a>
+              <a href="weddings.html"><b>Weddings</b><span>Mandap, muhurtham &amp; receptions</span></a>
+              <a href="corporate.html"><b>Corporate meetings</b><span>Boardrooms &amp; conferences</span></a>
+              <a href="birthdays.html"><b>Birthdays</b><span>Milestones &amp; anniversaries</span></a>
+              <a href="launch-parties.html"><b>Launch parties</b><span>Products, brands &amp; more</span></a>
+              <a href="events.html" class="nav-sub-all">All events</a>
             </div>
           </li>
           <li><a href="contact.html">Contact</a></li>
@@ -140,10 +142,10 @@
         <li><a href="index.html" data-i="0"><span class="menu-num">01</span><span class="menu-label">Home</span></a></li>
         <li><a href="about.html" data-i="1"><span class="menu-num">02</span><span class="menu-label">About</span></a></li>
         <li><a href="restaurant.html" data-i="2"><span class="menu-num">03</span><span class="menu-label">Restaurant</span></a></li>
-        <li><a href="rooms.html" data-i="3"><span class="menu-num">04</span><span class="menu-label">Rooms</span></a>
-          <p class="menu-subs"><a href="rooms.html#suite">Suites</a><a href="rooms.html#deluxe">Deluxe</a><a href="rooms.html#standard">Standard</a></p></li>
-        <li><a href="events.html" data-i="4"><span class="menu-num">05</span><span class="menu-label">Events</span></a>
-          <p class="menu-subs"><a href="events.html#weddings">Weddings</a><a href="events.html#corporate">Corporate</a><a href="events.html#birthdays">Birthdays</a><a href="events.html#launch">Launch parties</a></p></li>
+        <li><a href="rooms.html" data-i="3" class="menu-toggle" role="button" aria-expanded="false"><span class="menu-num">04</span><span class="menu-label">Rooms</span></a>
+          <p class="menu-subs"><a href="suite.html">Suites</a><a href="deluxe.html">Deluxe</a><a href="standard.html">Standard</a><a href="rooms.html">All rooms</a></p></li>
+        <li><a href="events.html" data-i="4" class="menu-toggle" role="button" aria-expanded="false"><span class="menu-num">05</span><span class="menu-label">Events</span></a>
+          <p class="menu-subs"><a href="weddings.html">Weddings</a><a href="corporate.html">Corporate</a><a href="birthdays.html">Birthdays</a><a href="launch-parties.html">Launch parties</a><a href="events.html">All events</a></p></li>
         <li><a href="contact.html" data-i="5"><span class="menu-num">06</span><span class="menu-label">Contact</span></a></li>
       </ol>
       <div class="menu-book">
@@ -414,59 +416,11 @@
       </div>
     </section>
 
-    <!-- ================= 4. RESTAURANT ================= -->
-    <section class="dining" id="dining">
-      <div class="dn-banner">
-        <div class="dn-banner-img parallax" data-speed="-0.12">
-          <img loading="lazy" decoding="async"
-               src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1800&q=70"
-               srcset="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=900&q=70 900w, https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1800&q=70 1800w"
-               sizes="100vw" alt="The restaurant's dining room glowing at dusk" width="1800" height="1200">
-        </div>
-        <div class="wrap dn-banner-copy">
-          <p class="kicker kicker--light rv"><span>(03)</span> The Restaurant</p>
-          <h2 class="display display--light">
-            <span class="ln"><span>An appetite for</span></span>
-            <span class="ln"><span><em>the extraordinary</em></span></span>
-          </h2>
-        </div>
-      </div>
-
-      <div class="wrap dn-body">
-        <div class="dn-frame mask" data-cursor="Taste">
-          <img id="dishImg" loading="lazy" decoding="async"
-               src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=1000&q=70"
-               alt="Fragrant dum biryani" width="1000" height="1250">
-          <span class="dn-frame-tag">Chef’s signature</span>
-        </div>
-
-        <div class="dn-text">
-          <p class="lead rv">Comforting Indian classics, regional favourites and continental plates — cooked fresh, plated with care and served with the warmth of a family table, from first light to late evening.</p>
-
-          <p class="body rv">The restaurant is the heart of the hotel — a warm, unhurried room where travellers, families and neighbours from across Bachupally sit down together. Our kitchen cooks everything fresh to order, from fragrant Hyderabadi dum biryani and rich North Indian curries to light continental plates and tea-time favourites.</p>
-          <p class="body rv">Come for a quiet breakfast before a long day, a working lunch, or a slow family dinner. For birthdays, anniversaries and small get-togethers, tell us what you are celebrating and we will set the table, plan the menu and take care of the little details.</p>
-
-          <ul class="dn-notes rv">
-            <li><span>Cuisine</span><b>Hyderabadi, North Indian &amp; Continental</b></li>
-            <li><span>Served</span><b>Breakfast, lunch &amp; dinner</b></li>
-            <li><span>Seating</span><b>Family tables &amp; private corners</b></li>
-            <li><span>Perfect for</span><b>Family meals, celebrations &amp; business lunches</b></li>
-          </ul>
-
-          <div class="cta-row rv">
-            <a href="#book" class="btn btn--ink" data-book="table" data-magnetic><span class="btn-text"><span data-text="Reserve a Table">Reserve a Table</span></span></a>
-            <a href="https://wa.me/918977036500?text=Hi%2C%20could%20you%20share%20the%20restaurant%20menu%3F" class="tlink" target="_blank" rel="noopener">Request the menu</a>
-            <a href="restaurant.html" class="tlink">Discover the restaurant</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= 5. BANQUET ================= -->
+    <!-- ================= 4. BANQUET ================= -->
     <section class="banquet" id="banquet">
       <div class="wrap bq-main">
         <div class="bq-left">
-          <p class="kicker bq-kicker rv"><span>(04)</span> Weddings &amp; Banquets</p>
+          <p class="kicker bq-kicker rv"><span>(03)</span> Weddings &amp; Banquets</p>
           <h2 class="bq-giant" aria-label="Celebrate">
             <span class="ln"><span>Celebrate</span></span>
           </h2>
@@ -513,64 +467,11 @@
       </div>
     </section>
 
-    <!-- ================= 6. CORPORATE ================= -->
-    <section class="corp" id="corporate">
-      <div class="wrap corp-head">
-        <div>
-          <p class="kicker rv"><span>(05)</span> Corporate</p>
-          <h2 class="display display--md">
-            <span class="ln"><span>Business,</span></span>
-            <span class="ln"><span><em>beautifully hosted</em></span></span>
-          </h2>
-        </div>
-        <p class="head-note rv">Board meetings, conferences, training days and offsites — with the room, the menu and the stay arranged by one team.</p>
-      </div>
-
-      <div class="wrap corp-grid">
-        <figure class="corp-tile corp-photo rv">
-          <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1517502884422-41eaead166d4?auto=format&fit=crop&q=70&w=1100&h=820" srcset="https://images.unsplash.com/photo-1517502884422-41eaead166d4?auto=format&fit=crop&q=70&w=700&h=520 700w, https://images.unsplash.com/photo-1517502884422-41eaead166d4?auto=format&fit=crop&q=70&w=1100&h=820 1100w" sizes="(max-width: 960px) 92vw, 46vw" alt="A boardroom set for a meeting" width="1100" height="820">
-          <figcaption><span class="corp-chip">Boardrooms</span><span class="corp-chip">Conference halls</span><span class="corp-chip">Training rooms</span></figcaption>
-        </figure>
-
-        <div class="corp-tile corp-layouts rv">
-          <p class="corp-label">Seating layouts</p>
-          <ul class="layouts">
-            <li><svg viewBox="0 0 60 40" aria-hidden="true"><path class="t" d="M14 6h32"/><circle class="s" cx="14" cy="16" r="1.6"/><circle class="s" cx="20" cy="16" r="1.6"/><circle class="s" cx="26" cy="16" r="1.6"/><circle class="s" cx="34" cy="16" r="1.6"/><circle class="s" cx="40" cy="16" r="1.6"/><circle class="s" cx="46" cy="16" r="1.6"/><circle class="s" cx="14" cy="23" r="1.6"/><circle class="s" cx="20" cy="23" r="1.6"/><circle class="s" cx="26" cy="23" r="1.6"/><circle class="s" cx="34" cy="23" r="1.6"/><circle class="s" cx="40" cy="23" r="1.6"/><circle class="s" cx="46" cy="23" r="1.6"/><circle class="s" cx="14" cy="30" r="1.6"/><circle class="s" cx="20" cy="30" r="1.6"/><circle class="s" cx="26" cy="30" r="1.6"/><circle class="s" cx="34" cy="30" r="1.6"/><circle class="s" cx="40" cy="30" r="1.6"/><circle class="s" cx="46" cy="30" r="1.6"/></svg><b>Theatre</b><span>Talks &amp; launches</span></li>
-            <li><svg viewBox="0 0 60 40" aria-hidden="true"><path class="t" d="M14 6h32"/><rect class="t" x="13" y="13" width="14" height="3"/><rect class="t" x="33" y="13" width="14" height="3"/><rect class="t" x="13" y="23" width="14" height="3"/><rect class="t" x="33" y="23" width="14" height="3"/><circle class="s" cx="16" cy="19.5" r="1.6"/><circle class="s" cx="23" cy="19.5" r="1.6"/><circle class="s" cx="36" cy="19.5" r="1.6"/><circle class="s" cx="43" cy="19.5" r="1.6"/><circle class="s" cx="16" cy="29.5" r="1.6"/><circle class="s" cx="23" cy="29.5" r="1.6"/><circle class="s" cx="36" cy="29.5" r="1.6"/><circle class="s" cx="43" cy="29.5" r="1.6"/></svg><b>Classroom</b><span>Training days</span></li>
-            <li><svg viewBox="0 0 60 40" aria-hidden="true"><rect class="t" x="16" y="15" width="28" height="10" rx="1"/><circle class="s" cx="20" cy="11" r="1.6"/><circle class="s" cx="26" cy="11" r="1.6"/><circle class="s" cx="32" cy="11" r="1.6"/><circle class="s" cx="38" cy="11" r="1.6"/><circle class="s" cx="20" cy="29" r="1.6"/><circle class="s" cx="26" cy="29" r="1.6"/><circle class="s" cx="32" cy="29" r="1.6"/><circle class="s" cx="38" cy="29" r="1.6"/><circle class="s" cx="12" cy="20" r="1.6"/><circle class="s" cx="48" cy="20" r="1.6"/></svg><b>Boardroom</b><span>Leadership meets</span></li>
-            <li><svg viewBox="0 0 60 40" aria-hidden="true"><path class="t" d="M14 8h32v24h-6V14H20v18h-6z"/><circle class="s" cx="18" cy="4" r="1.6"/><circle class="s" cx="25" cy="4" r="1.6"/><circle class="s" cx="32" cy="4" r="1.6"/><circle class="s" cx="39" cy="4" r="1.6"/><circle class="s" cx="10" cy="15" r="1.6"/><circle class="s" cx="10" cy="23" r="1.6"/><circle class="s" cx="10" cy="31" r="1.6"/><circle class="s" cx="50" cy="15" r="1.6"/><circle class="s" cx="50" cy="23" r="1.6"/><circle class="s" cx="50" cy="31" r="1.6"/></svg><b>U-shape</b><span>Workshops</span></li>
-            <li><svg viewBox="0 0 60 40" aria-hidden="true"><circle class="t" cx="19" cy="12" r="4"/><circle class="s" cx="26.0" cy="12.0" r="1.4"/><circle class="s" cx="22.5" cy="18.1" r="1.4"/><circle class="s" cx="15.5" cy="18.1" r="1.4"/><circle class="s" cx="12.0" cy="12.0" r="1.4"/><circle class="s" cx="15.5" cy="5.9" r="1.4"/><circle class="s" cx="22.5" cy="5.9" r="1.4"/><circle class="t" cx="41" cy="12" r="4"/><circle class="s" cx="48.0" cy="12.0" r="1.4"/><circle class="s" cx="44.5" cy="18.1" r="1.4"/><circle class="s" cx="37.5" cy="18.1" r="1.4"/><circle class="s" cx="34.0" cy="12.0" r="1.4"/><circle class="s" cx="37.5" cy="5.9" r="1.4"/><circle class="s" cx="44.5" cy="5.9" r="1.4"/><circle class="t" cx="30" cy="29" r="4"/><circle class="s" cx="37.0" cy="29.0" r="1.4"/><circle class="s" cx="33.5" cy="35.1" r="1.4"/><circle class="s" cx="26.5" cy="35.1" r="1.4"/><circle class="s" cx="23.0" cy="29.0" r="1.4"/><circle class="s" cx="26.5" cy="22.9" r="1.4"/><circle class="s" cx="33.5" cy="22.9" r="1.4"/></svg><b>Banquet</b><span>Dinners &amp; galas</span></li>
-            <li><svg viewBox="0 0 60 40" aria-hidden="true"><circle class="t" cx="14" cy="11" r="2.6"/><circle class="t" cx="30" cy="8" r="2.6"/><circle class="t" cx="46" cy="12" r="2.6"/><circle class="t" cx="21" cy="24" r="2.6"/><circle class="t" cx="39" cy="25" r="2.6"/><circle class="t" cx="30" cy="34" r="2.6"/><circle class="s" cx="18" cy="14" r="1.3"/><circle class="s" cx="11" cy="15" r="1.3"/><circle class="s" cx="33" cy="12" r="1.3"/><circle class="s" cx="27" cy="12" r="1.3"/><circle class="s" cx="49" cy="16" r="1.3"/><circle class="s" cx="43" cy="15" r="1.3"/><circle class="s" cx="25" cy="27" r="1.3"/><circle class="s" cx="17" cy="27" r="1.3"/><circle class="s" cx="42" cy="29" r="1.3"/><circle class="s" cx="36" cy="28" r="1.3"/><circle class="s" cx="34" cy="37" r="1.3"/><circle class="s" cx="26" cy="37" r="1.3"/></svg><b>Cocktail</b><span>Networking</span></li>
-          </ul>
-        </div>
-
-        <a class="corp-tile corp-cta rv" href="https://wa.me/918977036500?text=Hi%2C%20I%27d%20like%20to%20plan%20a%20corporate%20event%20at%20Hotel%20Mulberry%20Tree." target="_blank" rel="noopener">
-          <svg class="corp-cta-mark" viewBox="0 0 100 100" aria-hidden="true"><use href="#mt-mark-light"/></svg>
-          <span class="corp-cta-k">Plan an event</span>
-          <span class="corp-cta-t">Tell us the date and headcount — we’ll send a proposal.</span>
-          <span class="corp-cta-a" aria-hidden="true">↗</span>
-        </a>
-
-        <figure class="corp-tile corp-photo corp-photo--sm rv">
-          <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1431540015161-0bf868a2d407?auto=format&fit=crop&q=70&w=700&h=560" srcset="https://images.unsplash.com/photo-1431540015161-0bf868a2d407?auto=format&fit=crop&q=70&w=460&h=370 460w, https://images.unsplash.com/photo-1431540015161-0bf868a2d407?auto=format&fit=crop&q=70&w=700&h=560 700w" sizes="(max-width: 960px) 46vw, 22vw" alt="A meeting table prepared for a working session" width="700" height="560">
-        </figure>
-
-        <ul class="corp-tile corp-amen rv" aria-label="Business amenities">
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="11" rx="1"/><path d="M8 20h8M12 16v4"/></svg><span>Projector &amp; screens</span></li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9a14 14 0 0119 0M5.5 12.5a9.5 9.5 0 0113 0M8.7 16a5 5 0 016.6 0"/><circle cx="12" cy="19.2" r=".9"/></svg><span>High-speed Wi-Fi</span></li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21M8.5 21h7"/></svg><span>Sound &amp; microphones</span></li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16M5 11a7 7 0 0114 0M3 15h18M7 19h10"/></svg><span>Working lunches</span></li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V8M3 13h18v5M7 13V9.5a1.5 1.5 0 011.5-1.5H11a2 2 0 012 2V13"/></svg><span>Stay packages</span></li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-3.6 3.6-5.5 7-5.5s6 1.9 7 5.5"/></svg><span>Dedicated coordinator</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ================= 7. REELS ================= -->
+    <!-- ================= 5. REELS ================= -->
     <section class="reels" id="reels">
       <div class="wrap reels-head">
         <div>
-          <p class="kicker rv"><span>(06)</span> Moments</p>
+          <p class="kicker rv"><span>(04)</span> Moments</p>
           <h2 class="display display--md">
             <span class="ln"><span>Life at <em>Mulberry Tree</em></span></span>
           </h2>
@@ -657,7 +558,7 @@
 
   </main>
 
-  <!-- ================= 8. FOOTER ================= -->
+  <!-- ================= 6. FOOTER ================= -->
   <footer class="ftr" id="contact">
     <div class="wrap ftr-cta">
       <h2 class="display display--light">
@@ -686,8 +587,8 @@
           <li><a href="about.html">The Hotel</a></li>
           <li><a href="rooms.html">Rooms &amp; Suites</a></li>
           <li><a href="restaurant.html">The Restaurant</a></li>
-          <li><a href="events.html#weddings">Weddings &amp; Banquets</a></li>
-          <li><a href="events.html#corporate">Corporate</a></li>
+          <li><a href="weddings.html">Weddings &amp; Banquets</a></li>
+          <li><a href="corporate.html">Corporate</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </div>
