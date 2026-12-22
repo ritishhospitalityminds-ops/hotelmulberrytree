@@ -1406,3 +1406,10 @@ main section[id], .room[id] { scroll-margin-top: 100px; }
 .reels { padding: clamp(26px, 2.6vw, 42px) 0 clamp(22px, 2.2vw, 34px); }
 .ftr-cta { padding-top: clamp(22px, 2.2vw, 34px); padding-bottom: clamp(16px, 1.6vw, 24px); }
 .ftr-grid { padding-top: 22px; padding-bottom: 18px; }
+
+/* Reels: countdown bar for the auto-advancing rail */
+.reel-progress { position: absolute; z-index: 3; left: 14px; right: 14px; top: 8px; height: 2px; border-radius: 2px; background: rgba(255,255,255,.3); overflow: hidden; opacity: 0; transition: opacity .4s; }
+.reel-progress i { display: block; width: 100%; height: 100%; background: var(--gold-hi); transform: scaleX(0); transform-origin: left; }
+.reel.is-auto .reel-progress { opacity: 1; }
+.reel.is-auto .reel-progress i { animation: reelProg var(--auto, 5000ms) linear forwards; }
+@keyframes reelProg { to { transform: scaleX(1); } }

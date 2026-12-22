@@ -483,7 +483,10 @@
       var io = new IntersectionObserver(function (en) {
         en.forEach(function (e) {
           var m = $('.reel-media', e.target);
-          if (e.isIntersecting && !m.firstChild) build(e.target, m, false);
+          if (e.isIntersecting && !m.firstChild) {
+            var nv = build(e.target, m, false);
+            if (nv && e.target.classList.contains('is-center') && !reduce) playSafe(nv);
+          }
           if (!e.isIntersecting) { var v = $('video', m); if (v) v.pause(); }
         });
       }, { rootMargin: '300px' });
@@ -507,7 +510,8 @@
         reels.forEach(function (r, i) { r.classList.toggle('is-center', i === best); });
         dots.forEach(function (d, i) { d.classList.toggle('on', i === best); });
         center = best;
-        if (!fine) reels.forEach(function (r, i) { var v = $('video', r); if (v) { if (i === best) playSafe(v); else v.pause(); } });
+        reels.forEach(function (r, i) { var v = $('video', r); if (v) { if (i === best && !reduce) playSafe(v); else v.pause(); } });
+        arm();
       }
     }
     var t = false;
@@ -521,7 +525,7 @@
     if (fine) {
       reels.forEach(function (r) {
         r.addEventListener('mouseenter', function () { var v = $('video', r); if (v) playSafe(v); });
-        r.addEventListener('mouseleave', function () { var v = $('video', r); if (v) v.pause(); });
+        r.addEventListener('mouseleave', function () { var v = $('video', r); if (v && !r.classList.contains('is-center')) v.pause(); });
       });
     }
 
@@ -555,6 +559,7 @@
       lastFocus = doc.activeElement;
       story.hidden = false; doc.body.classList.add('is-locked');
       $$('video', rail).forEach(function (v) { v.pause(); });
+      arm();
       show(i);
       $('#storyClose').focus();
     }
@@ -563,6 +568,8 @@
       story.hidden = true; media.innerHTML = '';
       doc.body.classList.remove('is-locked');
       if (lastFocus) lastFocus.focus();
+      var cv = $('video', reels[center]); if (cv && !reduce) playSafe(cv);
+      arm();
     }
     reels.forEach(function (r, i) {
       r.addEventListener('click', function () { open(i); });
@@ -580,6 +587,51 @@
     var ty = 0;
     story.addEventListener('touchstart', function (e) { ty = e.touches[0].clientY; }, { passive: true });
     story.addEventListener('touchend', function (e) { if (e.changedTouches[0].clientY - ty > 90) close(); }, { passive: true });
+
+    /* Auto-scroll: the rail moves to the next reel on its own (a thin bar shows the countdown).
+       It waits while the visitor hovers, swipes, uses the arrows or watches a story,
+       and only runs while the section is on screen. */
+    var AUTO_MS = 5000, autoT = null, resumeT = null, hold = false, inView = false;
+    reels.forEach(function (r) {
+      var bar = doc.createElement('span');
+      bar.className = 'reel-progress'; bar.setAttribute('aria-hidden', 'true');
+      bar.appendChild(doc.createElement('i'));
+      r.appendChild(bar);
+    });
+    function durOf(r) {
+      var v = $('video', r);
+      return v && isFinite(v.duration) && v.duration > 0 ? clamp(v.duration * 1000, 4000, 12000) : AUTO_MS;
+    }
+    function arm() {
+      clearTimeout(autoT);
+      reels.forEach(function (r) { r.classList.remove('is-auto'); });
+      if (reduce || !inView || hold || !story.hidden || doc.hidden) return;
+      var r = reels[center], ms = durOf(r);
+      r.style.setProperty('--auto', ms + 'ms');
+      void r.offsetWidth;                 // restart the countdown bar
+      r.classList.add('is-auto');
+      autoT = setTimeout(function () { goTo(center + 1 >= reels.length ? 0 : center + 1); }, ms);
+    }
+    function pauseFor(ms) {
+      hold = true; arm();
+      clearTimeout(resumeT);
+      resumeT = setTimeout(function () { hold = fine && rail.matches(':hover'); arm(); }, ms);
+    }
+    if (fine) {
+      rail.addEventListener('mouseenter', function () { hold = true; arm(); });
+      rail.addEventListener('mouseleave', function () { clearTimeout(resumeT); hold = false; arm(); });
+    }
+    ['pointerdown', 'touchstart', 'wheel'].forEach(function (ev) { rail.addEventListener(ev, function () { pauseFor(7000); }, { passive: true }); });
+    $$('[data-reels]').forEach(function (b) { b.addEventListener('click', function () { pauseFor(7000); }); });
+    doc.addEventListener('visibilitychange', arm);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) {
+        inView = en[0].isIntersecting;
+        var cv = $('video', reels[center]);
+        if (cv) { if (inView && !reduce) playSafe(cv); else cv.pause(); }
+        arm();
+      }, { threshold: 0.35 }).observe(rail);
+    } else { inView = true; }
   }
 
   /* ---------- 5. Banquet: cursor-following image on occasions ---------- */
