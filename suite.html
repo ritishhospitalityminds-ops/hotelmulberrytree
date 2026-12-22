@@ -19,10 +19,10 @@
   <link rel="preload" as="image" href="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1800&q=70">
 
   <script>document.documentElement.className = 'js';</script>
-  <link rel="stylesheet" href="assets/css/home.css?v=2026-12-21g">
-  <link rel="stylesheet" href="assets/css/pages.css?v=2026-12-21g">
-  <script src="assets/js/home.js?v=2026-12-21g" defer></script>
-  <script src="assets/js/pages.js?v=2026-12-21g" defer></script>
+  <link rel="stylesheet" href="assets/css/home.css?v=2026-12-22c">
+  <link rel="stylesheet" href="assets/css/pages.css?v=2026-12-22c">
+  <script src="assets/js/home.js?v=2026-12-22c" defer></script>
+  <script src="assets/js/pages.js?v=2026-12-22c" defer></script>
 </head>
 <body data-page="rooms" data-parent="rooms.html" data-room="Suite">
 
@@ -176,9 +176,19 @@
 
     <!-- ================= Reservation bar ================= -->
     <section class="reserve" id="book" aria-label="Reservations">
-      <div class="reserve-tabs" role="tablist" aria-label="Reservation type">
-        <button type="button" role="tab" class="rt is-on" aria-selected="true" aria-controls="bookingForm" data-tab="room">Book a room</button>
-        <button type="button" role="tab" class="rt" aria-selected="false" aria-controls="tableForm" data-tab="table">Reserve a table</button>
+      <div class="reserve-tabs">
+        <p class="rt-ask"><span>Step 1</span>What would you like to book?</p>
+        <div class="rt-switch" role="tablist" aria-label="Reservation type" data-active="room">
+          <i class="rt-thumb" aria-hidden="true"></i>
+          <button type="button" role="tab" class="rt is-on" aria-selected="true" aria-controls="bookingForm" data-tab="room">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V7M3 13h18v5M21 13a3 3 0 00-3-3h-7v3"/><circle cx="7" cy="11" r="1.6"/></svg>
+            <span class="rt-txt"><b>Book a room</b><small>Suites · Deluxe · Standard</small></span>
+          </button>
+          <button type="button" role="tab" class="rt" aria-selected="false" aria-controls="tableForm" data-tab="table">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h18M4.5 17a7.5 7.5 0 0115 0M12 7.5V6M10.5 6h3"/></svg>
+            <span class="rt-txt"><b>Reserve a table</b><small>At the restaurant</small></span>
+          </button>
+        </div>
       </div>
       <form class="reserve-form" id="bookingForm" novalidate>
         <p class="reserve-title">Reserve <em>your stay</em></p>

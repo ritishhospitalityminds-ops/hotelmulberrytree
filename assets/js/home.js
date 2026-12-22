@@ -295,6 +295,8 @@
         t.classList.toggle('is-on', on);
         t.setAttribute('aria-selected', String(on));
       });
+      var sw = $('.rt-switch');
+      if (sw) sw.setAttribute('data-active', name); // slides the gold thumb
       form.hidden = name !== 'room';
       if (tForm) tForm.hidden = name !== 'table';
     }

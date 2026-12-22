@@ -1325,3 +1325,84 @@ main section[id], .room[id] { scroll-margin-top: 100px; }
 .hdr:not(.is-solid) .hdr-mark--dark { filter: none; box-sizing: border-box; padding: 6px; background: rgba(255,253,248,.94); border-radius: 8px; box-shadow: 0 6px 18px -8px rgba(0,0,0,.45); width: 48px; height: 48px; }
 .menu-open .hdr .hdr-mark--dark { background: transparent; box-shadow: none; padding: 0; width: 44px; height: 44px; }
 @media (max-width: 600px) { .hdr:not(.is-solid) .hdr-mark--dark { width: 38px; height: 38px; padding: 5px; } }
+
+/* =========================================================
+   Reservation switch v2 — a clear room / table toggle
+   ========================================================= */
+.reserve-tabs { display: flex; align-items: center; justify-content: space-between; gap: 18px 28px; padding: 12px var(--pad); border-bottom: 1px solid var(--line-d); }
+.rt-ask { display: flex; align-items: center; gap: 12px; font: italic 400 clamp(17px, 1.4vw, 20px)/1.2 var(--serif); color: var(--ink); }
+.rt-ask span { padding: 6px 10px; border-radius: 999px; background: var(--ink); color: var(--white); font: 600 8.5px/1 var(--sans); font-style: normal; letter-spacing: .24em; text-transform: uppercase; }
+.rt-switch {
+  position: relative; display: grid; grid-template-columns: 1fr 1fr; flex: 0 1 560px;
+  padding: 5px; border: 1px solid var(--line-d); border-radius: 999px; background: var(--paper);
+  box-shadow: inset 0 1px 3px rgba(var(--shade), .08);
+}
+.rt-thumb {
+  position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc(50% - 5px); border-radius: 999px;
+  background: var(--gold-grad); box-shadow: 0 12px 24px -14px rgba(156, 119, 56, .9);
+  transition: transform .65s var(--ease-out);
+}
+.rt-switch[data-active="table"] .rt-thumb { transform: translateX(100%); }
+.rt {
+  position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 12px;
+  padding: 10px 20px; border-radius: 999px; text-align: left; color: var(--muted);
+  font: inherit; letter-spacing: 0; text-transform: none; transition: color .4s;
+}
+.rt::after { display: none; }
+.rt svg { flex: none; width: 24px; height: 24px; fill: none; stroke: var(--gold-lo); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; transition: stroke .4s, transform .6s var(--ease-out); }
+.rt-txt b { display: block; font: 600 10.5px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; }
+.rt-txt small { display: block; margin-top: 5px; font: italic 400 13px/1 var(--serif); color: var(--muted); transition: color .4s; }
+.rt:not(.is-on):hover { color: var(--ink); }
+.rt:not(.is-on):hover svg { transform: translateY(-2px); }
+.rt.is-on { color: var(--ink); }
+.rt.is-on svg { stroke: var(--ink); }
+.rt.is-on .rt-txt small { color: rgba(46, 36, 24, .78); }
+.rt:focus-visible { outline: 2px solid var(--gold-lo); outline-offset: 2px; }
+.reserve-form:not([hidden]) { animation: rfIn .55s var(--ease-out) both; }
+@keyframes rfIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (max-width: 760px) {
+  .reserve-tabs { flex-direction: column; align-items: stretch; gap: 10px; }
+  .rt-ask { justify-content: center; font-size: 16px; }
+  .rt-switch { flex: none; }
+  .rt { padding: 10px 10px; gap: 8px; }
+  .rt svg { width: 20px; height: 20px; }
+  .rt-txt small { display: none; }
+}
+@media (max-width: 380px) { .rt-txt b { font-size: 9.5px; letter-spacing: .14em; } }
+@media (prefers-reduced-motion: reduce) { .rt-thumb { transition: none; } .reserve-form:not([hidden]) { animation: none; } }
+
+/* =========================================================
+   SPACING PASS — tighter rhythm, no dead space
+   ========================================================= */
+.intro, .rooms { padding: clamp(34px, 3.6vw, 58px) 0; }
+.intro-title { margin-bottom: 16px; }
+.rooms-head { margin-bottom: clamp(16px, 1.8vw, 28px); }
+.rail-progress { margin-top: clamp(14px, 1.6vw, 24px); }
+.bq-main { padding-top: clamp(34px, 3.6vw, 58px); }
+.bq-orn { margin: 4px 0 14px; }
+.bq-body { padding-top: clamp(22px, 2.4vw, 36px); padding-bottom: clamp(22px, 2.4vw, 36px); }
+.marquee { padding: clamp(10px, 1.2vw, 16px) 0; }
+.reels { padding: clamp(34px, 3.6vw, 58px) 0 clamp(28px, 3vw, 46px); }
+.reels-nav { margin-top: 12px; }
+.ftr-cta { padding-top: clamp(28px, 2.8vw, 42px); padding-bottom: clamp(20px, 2vw, 30px); }
+.ftr-grid { padding-top: 28px; padding-bottom: 24px; gap: 26px; }
+.ftr-mark { margin-bottom: 12px; }
+.ftr-col h3 { margin-bottom: 12px; }
+.ftr-bottom { margin-top: 1vw; padding-top: 14px; padding-bottom: 14px; }
+
+/* =========================================================
+   SPACING PASS 2 — compact headings and sections everywhere
+   ========================================================= */
+.display--md { font-size: clamp(28px, 2.8vw, 44px); }
+.kicker { margin-bottom: 14px; }
+.cta-row { margin-top: 22px; }
+.body { margin-top: 12px; }
+.intro, .rooms { padding: clamp(26px, 2.6vw, 42px) 0; }
+.intro-title { margin-bottom: 12px; }
+.rooms-head { margin-bottom: clamp(12px, 1.4vw, 20px); }
+.bq-main { padding-top: clamp(26px, 2.6vw, 42px); }
+.bq-body { padding-top: clamp(18px, 2vw, 28px); padding-bottom: clamp(18px, 2vw, 28px); }
+.bq-orn { margin: 2px 0 10px; }
+.reels { padding: clamp(26px, 2.6vw, 42px) 0 clamp(22px, 2.2vw, 34px); }
+.ftr-cta { padding-top: clamp(22px, 2.2vw, 34px); padding-bottom: clamp(16px, 1.6vw, 24px); }
+.ftr-grid { padding-top: 22px; padding-bottom: 18px; }
