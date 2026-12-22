@@ -450,6 +450,16 @@
     });
     rail.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
     rail.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    // Clicking anywhere on a card opens that room's page (its buttons keep their own actions;
+    // a drag is already swallowed by the capture listener above).
+    cards.forEach(function (c) {
+      var link = $('.room-link', c);
+      if (!link) return;
+      c.addEventListener('click', function (e) {
+        if (e.target.closest('a, button')) return;
+        link.click();
+      });
+    });
     update();
   }
 

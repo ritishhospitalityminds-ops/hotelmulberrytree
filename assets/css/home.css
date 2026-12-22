@@ -1413,3 +1413,9 @@ main section[id], .room[id] { scroll-margin-top: 100px; }
 .reel.is-auto .reel-progress { opacity: 1; }
 .reel.is-auto .reel-progress i { animation: reelProg var(--auto, 5000ms) linear forwards; }
 @keyframes reelProg { to { transform: scaleX(1); } }
+
+/* Room cards open their room page */
+.room:has(.room-link) { cursor: pointer; }
+.room-link { color: inherit; transition: color .3s; }
+.room-link:focus-visible { outline: 2px solid var(--gold-lo); outline-offset: 4px; }
+.room:hover .room-link { color: var(--gold-lo); }
